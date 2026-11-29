@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"dcompose/internal/desktop"
-	"dcompose/internal/docker"
-	"dcompose/internal/tui/styles"
-	"dcompose/internal/tui/views"
+	"github.com/Moabed21/dcompose/internal/desktop"
+	"github.com/Moabed21/dcompose/internal/docker"
+	"github.com/Moabed21/dcompose/internal/tui/styles"
+	"github.com/Moabed21/dcompose/internal/tui/views"
 
 	"github.com/charmbracelet/bubbles/key"
 	tea "github.com/charmbracelet/bubbletea"

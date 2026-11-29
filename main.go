@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"dcompose/internal/docker"
-	"dcompose/internal/tui"
+	"github.com/Moabed21/dcompose/internal/docker"
+	"github.com/Moabed21/dcompose/internal/tui"
 
 	tea "github.com/charmbracelet/bubbletea"
 )

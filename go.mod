@@ -1,4 +1,4 @@
-module dcompose
+module github.com/Moabed21/dcompose
 
 go 1.24.2
 

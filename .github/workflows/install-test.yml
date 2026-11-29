@@ -1,0 +1,56 @@
+name: Install test
+
+# Checks that the one-line installers work on every OS against a published
+# release. Runs after each release, or by hand from the Actions tab.
+on:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag to expect, e.g. v1.0.0"
+        type: string
+        required: true
+
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install latest release the way users do (piped into sh)
+        env:
+          DCOMPOSE_INSTALL_DIR: ${{ runner.temp }}/bin
+        run: cat install.sh | sh
+      - name: Check the installed version
+        run: |
+          out="$("$RUNNER_TEMP/bin/dcompose" --version)"
+          echo "$out"
+          test "$out" = "dcompose ${{ inputs.version }}"
+
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [pwsh, powershell]
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install latest release the way users do (piped into iex)
+        run: |
+          $env:DCOMPOSE_INSTALL_DIR = Join-Path $env:RUNNER_TEMP 'bin'
+          Get-Content -Raw install.ps1 | Invoke-Expression
+      - name: Check the installed version
+        run: |
+          $out = & (Join-Path $env:RUNNER_TEMP 'bin\dcompose.exe') --version
+          Write-Host $out
+          if ($out -ne 'dcompose ${{ inputs.version }}') { throw "unexpected version: $out" }

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"dcompose/internal/docker"
+	"github.com/Moabed21/dcompose/internal/docker"
 
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/ansi"
